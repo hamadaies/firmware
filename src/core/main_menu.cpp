@@ -7,19 +7,24 @@ MainMenu::MainMenu() {
     _menuItems = {
         &wifiMenu,
         &bleMenu,
+// HANDHELD_DAQ: the handheld-daq build has no CC1101, NRF24, LoRa, FM, Ethernet or GPS module.
+#if !defined(HANDHELD_DAQ)
         &rfMenu,
         &nrf24Menu,
-#if !defined(LITE_VERSION)
+#endif
+#if !defined(LITE_VERSION) && !defined(HANDHELD_DAQ)
         &loraMenu,
 #endif
-#if !defined(LITE_VERSION)
+#if !defined(LITE_VERSION) && !defined(HANDHELD_DAQ)
         &fmMenu,
 #endif
         &irMenu,
-#if !defined(LITE_VERSION)
+#if !defined(LITE_VERSION) && !defined(HANDHELD_DAQ)
         &ethernetMenu,
 #endif
+#if !defined(HANDHELD_DAQ)
         &gpsMenu,
+#endif
         &rfidMenu,
         &fileMenu,
 #if !defined(LITE_VERSION) && !defined(DISABLE_INTERPRETER)

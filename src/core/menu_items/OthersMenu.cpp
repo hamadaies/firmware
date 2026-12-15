@@ -22,11 +22,12 @@ void OthersMenu::optionsMenu() {
 #endif
 
 // New consolidated BadUSB & HID submenu
-#if !defined(LITE_VERSION)
+// HANDHELD_DAQ: the classic ESP32 has no native USB HID, and there is no iButton reader.
+#if !defined(LITE_VERSION) && !defined(HANDHELD_DAQ)
         {"BadUSB & HID", [this]() { badUsbHidMenu(); }},
 #endif
 
-#ifndef LITE_VERSION
+#if !defined(LITE_VERSION) && !defined(HANDHELD_DAQ)
         {"iButton",      setup_ibutton                },
 #endif
 

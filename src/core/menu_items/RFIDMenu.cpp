@@ -19,7 +19,9 @@ void RFIDMenu::optionsMenu() {
         {"Read tag",    [=]() { TagOMatic(); }                     },
 #ifndef LITE_VERSION
         {"Read EMV",    [=]() { EMVReader(); }                     },
+#if !defined(HANDHELD_DAQ) // no 125 kHz reader on the handheld-daq build
         {"Read 125kHz", [=]() { RFID125(); }                       },
+#endif
 #endif
         {"Scan tags",   [=]() { TagOMatic(TagOMatic::SCAN_MODE); } },
         {"Load file",   [=]() { TagOMatic(TagOMatic::LOAD_MODE); } },
@@ -40,6 +42,8 @@ void RFIDMenu::optionsMenu() {
     }
     options.push_back({"Write NDEF", [=]() { TagOMatic(TagOMatic::WRITE_NDEF_MODE); }});
 #endif
+// HANDHELD_DAQ: Amiibolink, Chameleon, PN532 BLE and PN532 UART drive external gadgets this build lacks.
+#if !defined(HANDHELD_DAQ)
 #ifndef LITE_VERSION
     options.push_back({"Amiibolink", [=]() { Amiibo(); }});
 #endif
@@ -48,6 +52,7 @@ void RFIDMenu::optionsMenu() {
     options.push_back({"PN532 BLE", [=]() { Pn532ble(); }});
 #if !defined(REMOVE_RFID_HW_INTERFACE) // Remove Hardware interface menu due to lack of external GPIO
     options.push_back({"PN532 UART", [=]() { PN532KillerTools(); }});
+#endif
 #endif
 #endif
     options.push_back({"Config", [this]() { configMenu(); }});
